@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why should you hire me? — Mari-Johanna Ruut</title>
+<style>
+  // Design elements
+:root{
+ --ink:#573b50;--muted:#98758d;--bg:#f9dce9;--panel:#f5cbdc;
+ --bubble:#f8eaf2;--bubble-hover:#fff5fa;--accent:#bd7da2;
+ --paper:#fff8fc;--paper-ink:#573b50;--line:#e7b5cf;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Times New Roman',Times,serif}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 5%;border-bottom:1px solid #e8b9d0;background:#fbe8f0}
+.eyebrow,.tag,.hint,.small-label{font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.eyebrow{color:var(--muted)}
+.top-right{font-size:11px;color:#a86f91;letter-spacing:1px;font-weight:800}
+.hero{position:relative;min-height:690px;height:min(78vh,850px);display:flex;align-items:center;justify-content:center;padding:35px 20px;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#fff0f7 0%,#f9dce9 54%,#f4c8dc 100%)}
+.bubble-layer{position:absolute;inset:0;overflow:hidden;clip-path:inset(0);z-index:3;pointer-events:none}
+.bubble-layer .bubble{pointer-events:auto}
+
+.core{position:relative;z-index:4;text-align:center;width:min(380px,78vw);padding:36px 24px;border:1px solid #fff9;border-radius:48% 52% 46% 54%;background:transparent;box-shadow:none;backdrop-filter:none}
+.core h1{font-family:'Times New Roman',Times,serif;font-weight:900;font-size:clamp(36px,5vw,56px);line-height:1.04;margin:16px 0;color:#754d69}
+.core p{font-size:13px;font-weight:600;color:#88677e;line-height:1.8}
+.small-label{margin-top:20px;color:#a27691}
+.bubble{
+ position:absolute;z-index:3;width:142px;height:142px;min-width:0;max-width:none;
+ display:flex;align-items:center;justify-content:center;text-align:center;
+ padding:25px;border-radius:50%;border:1px solid #ffffffd9;
+ background:
+  radial-gradient(ellipse at 29% 21%,#ffffff 0%,#ffffffdf 5%,#ffffff88 13%,transparent 29%),
+  radial-gradient(circle at 68% 76%,var(--tint) 0%,#dff5ff9c 34%,#ffffff70 62%,#b7e7ffad 100%);
+ color:#244d70;font-family:'Times New Roman',Times,serif;font-size:15px;
+ font-weight:400;line-height:1.2;letter-spacing:.1px;cursor:pointer;
+ text-shadow:0 1px 2px #fff9;box-shadow:
+  inset 7px 8px 17px #ffffffb8,
+  inset -9px -12px 20px #4c9bd340,
+  inset 0 0 22px #ffffff85,
+  0 10px 24px #347da52b;
+ backdrop-filter:blur(2px);transition:filter .2s,box-shadow .2s;
+ will-change:transform;
+}
+.bubble::before{
+ content:"";position:absolute;top:15%;left:21%;width:43%;height:17%;
+ border-radius:50%;background:linear-gradient(100deg,#ffffffed 0%,#dffaffb8 35%,#f1e7ffb8 68%,#ffffff30 100%);
+ filter:blur(3px);transform:rotate(-28deg);pointer-events:none;
+}
+.bubble:hover,.bubble:focus-visible{
+ filter:brightness(1.07);
+ box-shadow:inset 7px 8px 17px #ffffffc8,inset -9px -12px 20px #d69dbb40,
+ inset 0 0 22px #ffffff70,0 13px 30px #a76d8a3d;
+ outline:2px solid #fff;outline-offset:3px;
+}
+.b1{--tint:#a7e4ffb8;top:5%;left:7%}
+.b2{--tint:#c7c2ffb8;top:7%;right:7%}
+.b3{--tint:#9deeffb8;top:38%;left:1%}
+.b4{--tint:#a9d8ffb8;top:39%;right:1%}
+.b5{--tint:#b8c5ffb8;bottom:10%;left:8%}
+.b6{--tint:#a5f0e6b8;bottom:9%;right:8%}
+.b7{--tint:#c9e6ffb8;bottom:1%;left:calc(50% - 71px)}
+.b1,.b4{border-color:#d8f6ff}
+.b2,.b5{border-color:#e4ddff}
+.b3,.b6,.b7{border-color:#d1f7ff}
+.hint{position:absolute;bottom:0;left:0;right:0;text-align:center;color:#a27691;font-size:9px}
+.intro{background:var(--panel);padding:38px max(7%,calc((100% - 900px)/2));border-top:1px solid #fff8}
+.intro h2{font:800 27px/1.35 'Times New Roman',Times,serif;max-width:700px;color:#754d69}
+.intro p{font-size:14px;font-weight:600;color:#88677e;line-height:1.85;max-width:720px}
+footer{border-top:1px solid #e8b9d0;padding:24px;text-align:center;color:#98758d;background:#fbe8f0;font-size:12px;font-weight:700}
+.modal{position:fixed;inset:0;z-index:10;background:#744e6599;backdrop-filter:blur(7px);display:none;align-items:center;justify-content:center;padding:22px}
+.modal.open{display:flex}
+.modal-card{width:min(520px,100%);max-height:88vh;overflow:auto;background:var(--paper);color:var(--paper-ink);border:1px solid #fff;border-radius:25px;padding:30px;position:relative;box-shadow:0 20px 70px #784b6840;animation:appear .2s ease-out}
+.modal-card h2{font:900 30px/1.15 'Times New Roman',Times,serif;margin:10px 38px 16px 0;color:#754d69}
+.modal-card p{font-size:14px;font-weight:600;line-height:1.85;color:#795f73}
+.close{position:absolute;right:16px;top:15px;border:0;background:#f3d9e7;border-radius:50%;width:34px;height:34px;font-size:20px;cursor:pointer;color:#754d69}
+.tag{color:#aa7895}
+.cat-photo{display:block;width:100%;max-height:330px;object-fit:cover;object-position:center 42%;border-radius:18px;margin:18px 0 12px}
+.cat-caption{font-size:12px;color:#88677e;text-align:center}
+.score-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:15px 0}
+.score{background:#f8e4ee;border:1px solid #f0ccdd;border-radius:12px;padding:10px;font-size:12px}
+.score strong{display:block;font-size:18px;margin-top:3px}
+@keyframes appear{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:600px){
+ .hero{min-height:760px;height:82vh;padding:20px 10px}
+ .core{width:75%;padding:25px 13px}
+ .bubble{width:105px;height:105px;padding:18px;font-size:12px;line-height:1.15}
+ .b1{top:4%;left:1%}.b2{top:13%;right:1%}
+ .b3{top:35%;left:0}.b4{top:40%;right:0}
+ .b5{bottom:14%;left:1%}.b6{bottom:11%;right:1%}
+ .b7{bottom:2%;left:calc(50% - 52px)}
+ header{padding:16px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+
+.next-step{padding:52px 22px 58px;text-align:center;background:linear-gradient(135deg,#d9f3ff 0%,#e8eaff 48%,#d7f5ff 100%);border-top:1px solid #fff}
+.next-step h2{font:800 clamp(27px,4vw,38px)/1.2 'Times New Roman',Times,serif;color:#285778;margin:13px 0}
+.next-step p{max-width:560px;margin:0 auto 23px;color:#416985;font-size:14px;line-height:1.8}
+.contact-button{display:inline-flex;align-items:center;gap:12px;padding:13px 24px;border:1px solid #ffffff;border-radius:999px;background:linear-gradient(135deg,#ffffff 0%,#c9efff 45%,#d8d5ff 100%);color:#245779;font:700 15px 'Times New Roman',Times,serif;box-shadow:0 8px 22px #4c9bc433,inset 0 1px 5px #fff;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.contact-button:hover,.contact-button:focus-visible{transform:translateY(-2px);box-shadow:0 12px 28px #4c9bc455,inset 0 1px 5px #fff;outline:2px solid #fff;outline-offset:3px}
+.contact-button span{font:18px Arial,sans-serif}
+
+.motion-credit {
+  padding: 10px 18px 0;
+  text-align: center;
+  color: #98758d;
+  font-size: 10px;
+  line-height: 1.6;
+}
+.motion-credit a {
+  color: #8b5e7d;
+  text-underline-offset: 2px;
+}
+.motion-credit a:hover {
+  color: #573b50;
+}
+
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">Hi, I'm Mari</div>
+  <div class="top-right">Thank you for being here</div>
+</header>
+<main class="hero" aria-label="Interactive introduction">
+
+  <div class="bubble-layer" aria-label="Interactive topics">
+    <button class="bubble b1" data-card="cert">Languages</button>
+    <button class="bubble b2" data-card="projects">Online office experience</button>
+    <button class="bubble b4" data-card="learning">I prefer praxis over theory</button>
+    <button class="bubble b5" data-card="radio">IT oriented hobbies</button>
+    <button class="bubble b6" data-card="independent">Independent learning</button>
+    <button class="bubble b7" data-card="leroy">My cat is cute</button>
+  </div>
+  <div class="core">
+    <h1>Why should<br>you hire me?</h1>
+    <div class="small-label">Explore my story</div>
+  </div>
+  <div class="hint">CLICK A BUBBLE TO GET TO KNOW ME</div>
+</main>
+
+<section class="intro">
+  <div class="eyebrow">In summary</div>
+  <h2>I like learning a lot through practical ways.</h2>
+  <p>From coordinating international projects to experimenting with techonology.</p>
+</section>
+
+<section class="next-step" id="whats-next">
+  <div class="eyebrow">What's next?</div>
+  <h2>Interested in getting to know me in an interview?</h2>
+  <p>I'd be glad to talk about any oppurtunities, send me a message.</p>
+  <button class="contact-button" id="contact-button" type="button">Contact me <span aria-hidden="true">↗</span></button>
+</section>
+</div>
+<footer>Mari-Johanna Ruut 2026
+  Bubble animation: original implementation using
+  <a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame"
+     target="_blank" rel="noopener noreferrer">MDN's requestAnimationFrame documentation</a>.
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal-card">
+    <button class="close" id="close" aria-label="Close dialog">×</button>
+    <div class="tag" id="modal-tag"></div>
+    <h2 id="modal-title"></h2>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+// Email button for contacting me
+
+<div class="modal" id="contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-title">
+  <div class="modal-card">
+    <button class="close" id="contact-close" aria-label="Close dialog">×</button>
+    <div class="tag">THE NEXT STEP</div>
+    <h2 id="contact-title">Let's get in touch.</h2>
+    <p>I'd be happy to hear from you. Use the button below to open a new email.</p>
+    <a class="contact-button" id="email-link" href="mailto:marijohannaruut@gmail.com">Write me an email <span aria-hidden="true">↗</span></a>
+    <p class="cat-caption" style="margin-top:16px">.</p>
+  </div>
+</div>
+
+
+<script>
+// Text for the bubbles 
+
+const CAT_PHOTO ="leroy.webp"
+
+const content = {
+  cert: {
+    tag:"Languages",
+    title:"I like independent learning.",
+    body:`
+    <p> I got my Cambridge C1 certificate in 2025 (with 2 points missing from C2, and it still bothers me!) 
+    <div class="score-list">
+        <div class="score">Reading<strong>192</strong></div>
+        <div class="score">Use of English<strong>210</strong></div>
+        <div class="score">Writing<strong>193</strong></div>
+        <div class="score">Listening<strong>194</strong></div>
+        <div class="score">Speaking<strong>200</strong></div>
+        <div class="score">Overall<strong>198 — Grade B</strong></div>
+      </div>
+      <p> I am currently working on getting a German one as well through some weekend courses.</p>`
+  },
+  projects: {
+    tag:"Online office experience",
+    title:"I know how to make ideas happen.",
+    body:`<p>Through my volunteer work with the German-Baltic Future Foundation's Brand Ambassador programme, I've gained over a year of experience contributing to projects.</p>
+      <p>One of my responsibilities has been writing funding proposals, including applications for European Union funding, and helping bring those projects to life while following strict guidelines.</p>
+      <p>This has given me my first office-setting experience.</p>`
+  },
+  learning: {
+    tag:"I prefer praxis over theory",
+    title:"As an aspiring software developer I am running a race with time",
+    body:`<p>I want to head straight into the workforce instead of a typical computer science programme at a university.
+    <p>The tech industry changes so fast, that I’m afraid the practical skills I would learn might be outdated by the time I finish my degree.</p>
+      <p>I learn best when I have real-life problems to solve, not just an equation on paper.</p>`
+  },
+  radio: {
+    tag:"IT oriented hobbies",
+    title:"I have some pretty nerdy hobbies.",
+    body:`<p>I have had an amateur radio licence since I was 10. Besides the radio part, we also like to build electronics and robots.</p>
+      <p>I have experimented with Python, Raspberry Pi and Linux systems in my club. I also made a portfolio website for my analogue photography.</p>
+      <p>I'm excited to take that curiosity from hobby to career.</p>`
+  },
+  independent: {
+    tag:"Independent learning",
+    title:"I have taught myself quite a lot over the years",
+    body:`<p>Besides experimenting with technology, I'll share some fun facts about other things I've learned.</p>
+      <p>The whole reason I can speak German is that, at the end of 2022, I had a competition with someone about who could keep the longest Duolingo streak. After 168 days, I outgrew Duolingo, but I kept on going until now.</p>
+      <p>I also taught myself morse code and can read Egyptian hieroglyphs.</p>`
+  },
+  leroy: {
+    tag:"My cat is cute",
+    title:"You would get to see Leroy on video calls.",
+    body:`<p>Meet Leroy Vorst Ruut I. He's my cat and cannot ever get enough attention.</p>
+      <img class="cat-photo" src="${CAT_PHOTO}" alt="Leroy Vorst Ruut I, a ginger and white cat relaxing on a blanket">
+        <p>He keeps the morale up.</p>`
+  }
+};
+
+
+const contactModal = document.getElementById("contact-modal");
+const contactButton = document.getElementById("contact-button");
+const contactClose = document.getElementById("contact-close");
+contactButton.addEventListener("click", () => {
+  contactModal.classList.add("open");
+  contactClose.focus();
+});
+function closeContactModal(){ contactModal.classList.remove("open"); contactButton.focus(); }
+contactClose.addEventListener("click", closeContactModal);
+contactModal.addEventListener("click", event => {
+  if(event.target === contactModal) closeContactModal();
+});
+document.addEventListener("keydown", event => {
+  if(event.key === "Escape" && contactModal.classList.contains("open")) closeContactModal();
+});
+
+const modal = document.getElementById("modal");
+const closeButton = document.getElementById("close");
+let previousFocus = null;
+
+document.querySelectorAll("[data-card]").forEach(button => {
+  button.addEventListener("click", () => {
+    const item = content[button.dataset.card];
+    if (!item) return;
+    previousFocus = button;
+    document.getElementById("modal-tag").textContent = item.tag;
+    document.getElementById("modal-title").textContent = item.title;
+    document.getElementById("modal-body").innerHTML = item.body;
+    modal.classList.add("open");
+    closeButton.focus();
+  });
+});
+
+function closeModal(){
+  modal.classList.remove("open");
+  if(previousFocus) previousFocus.focus();
+}
+closeButton.addEventListener("click", closeModal);
+modal.addEventListener("click", event => {
+  if(event.target === modal) closeModal();
+});
+document.addEventListener("keydown", event => {
+  if(event.key === "Escape" && modal.classList.contains("open")) closeModal();
+});
+
+
+// Floating bubble animation inspired by the Windows screensaver
+
+function startBubbleMotion() {
+  const layer = document.querySelector(".bubble-layer");
+  if (!layer) return;
+
+  const bubbleButtons = [...layer.querySelectorAll(".bubble")];
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  if (reducedMotion.matches || bubbleButtons.length === 0) return;
+
+  let bubbles = [];
+  let animationId;
+  let lastTime = 0;
+  const speed = 18;
+
+  function placeBubbles() {
+    const layerBox = layer.getBoundingClientRect();
+
+    bubbles = bubbleButtons.map((button, index) => {
+      button.style.transform = "none";
+
+      const box = button.getBoundingClientRect();
+      const width = button.offsetWidth;
+      const height = button.offsetHeight;
+
+      const x = Math.max(0, Math.min(box.left - layerBox.left, layer.clientWidth - width));
+      const y = Math.max(0, Math.min(box.top - layerBox.top, layer.clientHeight - height));
+
+      button.style.left = x + "px";
+      button.style.top = y + "px";
+      button.style.right = "auto";
+      button.style.bottom = "auto";
+
+      return {
+        element: button,
+        x: x,
+        y: y,
+        width: width,
+        height: height,
+        dx: (index % 2 === 0 ? 1 : -1) * speed * 0.7,
+        dy: (index % 2 === 0 ? -1 : 1) * speed * 0.6
+      };
+    });
+  }
+
+  function moveBubbles(time) {
+    if (!lastTime) lastTime = time;
+
+    const delta = Math.min((time - lastTime) / 1000, 0.035);
+    lastTime = time;
+
+    bubbles.forEach(bubble => {
+      const maxX = Math.max(0, layer.clientWidth - bubble.width);
+      const maxY = Math.max(0, layer.clientHeight - bubble.height);
+
+      bubble.x += bubble.dx * delta;
+      bubble.y += bubble.dy * delta;
+
+      if (bubble.x <= 0 || bubble.x >= maxX) {
+        bubble.x = Math.max(0, Math.min(bubble.x, maxX));
+        bubble.dx *= -1;
+      }
+
+      if (bubble.y <= 0 || bubble.y >= maxY) {
+        bubble.y = Math.max(0, Math.min(bubble.y, maxY));
+        bubble.dy *= -1;
+      }
+
+      bubble.element.style.left = bubble.x + "px";
+      bubble.element.style.top = bubble.y + "px";
+    });
+
+    animationId = requestAnimationFrame(moveBubbles);
+  }
+
+  function stopMoving() {
+    cancelAnimationFrame(animationId);
+    animationId = null;
+    lastTime = 0;
+  }
+
+  function startMoving() {
+    if (animationId || document.hidden) return;
+    lastTime = 0;
+    animationId = requestAnimationFrame(moveBubbles);
+  }
+
+  placeBubbles();
+  startMoving();
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      stopMoving();
+    } else {
+      startMoving();
+    }
+  });
+
+  window.addEventListener("resize", () => {
+    stopMoving();
+    placeBubbles();
+    startMoving();
+  });
+}
+
+startBubbleMotion();
+
+</script>
+</body>
+</html>
